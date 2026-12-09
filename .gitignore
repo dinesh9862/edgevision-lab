@@ -1,0 +1,49 @@
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Downloaded datasets
+data/
+datasets/
+
+# Model checkpoints
+*.pt
+*.pth
+*.onnx
+*.tflite
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# Experiment-generated files
+results/**/checkpoints/
+results/**/temporary/
+
+# Secrets
+.env
+.env.*
+
+# Keep result folder structure
+!results/.gitkeep
+!results/exp01/metrics/.gitkeep
+!results/exp01/architecture/.gitkeep
+!results/exp01/environment/.gitkeep

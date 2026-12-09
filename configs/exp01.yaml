@@ -1,0 +1,32 @@
+
+experiment:
+  id: EXP-01
+  name: MobileNetV3 Architecture Benchmark
+  description: >
+    Architecture inspection and GPU inference
+    performance comparison of lightweight CNNs.
+
+hardware:
+  device: cuda
+  expected_gpu: NVIDIA GeForce RTX 4060 Laptop GPU
+
+benchmark:
+  input_size: 224
+  batch_size: 1
+  warmup_iterations: 30
+  benchmark_iterations: 100
+  repeats: 5
+  seed: 42
+  num_threads: 4
+
+models:
+  - mobilenet_v2
+  - mobilenet_v3_large
+  - mobilenet_v3_small
+  - resnet18
+
+results:
+  directory: results/exp01
+  save_architecture: true
+  save_metrics: true
+  save_environment: true
