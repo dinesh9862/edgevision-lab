@@ -1,0 +1,4 @@
+model,epoch,train_loss,train_accuracy,validation_loss,validation_accuracy,epoch_time_seconds
+mobilenet_v2,1,0.5484,82.28,0.2281,92.12,145.2
+mobilenet_v2,2,0.2459,91.86,0.1856,93.44,116.3
+mobilenet_v2,3,0.1375911469856898,95.55555555555556,0.18461212801933288,93.58,145.14464800000133

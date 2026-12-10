@@ -1,0 +1,36 @@
+
+experiment:
+  id: EXP-02
+  name: CIFAR-10 Image Classification
+  description: >
+    Transfer learning and classification accuracy
+    evaluation of CNN architectures on CIFAR-10.
+
+dataset:
+  name: CIFAR-10
+  root: ./data
+  download: false
+  num_classes: 10
+  validation_split: 0.10
+  input_size: 224
+
+training:
+  batch_size: 32
+  epochs: 10
+  learning_rate: 0.0001
+  weight_decay: 0.0001
+  seed: 42
+  num_workers: 0
+
+hardware:
+  device: cuda
+  mixed_precision: true
+
+models:
+  - mobilenet_v2
+
+results:
+  directory: results/exp02
+  save_checkpoints: true
+  save_metrics: true
+  save_plots: true

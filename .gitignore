@@ -29,6 +29,7 @@ datasets/
 *.pth
 *.onnx
 *.tflite
+*.ckpt
 
 # Logs and temporary files
 *.log
