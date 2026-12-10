@@ -1,0 +1,82 @@
+[
+    {
+        "experiment_id": "EXP-01",
+        "model": "mobilenet_v2",
+        "input_size": 224,
+        "batch_size": 1,
+        "total_parameters": 3504872,
+        "trainable_parameters": 3504872,
+        "state_dict_tensor_size_mb": 13.50054931640625,
+        "median_latency_ms": 6.962125415802002,
+        "mean_latency_ms": 7.324622833251953,
+        "std_latency_ms": 0.9707560924582243,
+        "peak_gpu_memory_mb": 32.23095703125,
+        "repeat_latencies_ms": [
+            9.053848948478699,
+            6.962125415802002,
+            6.754508781433105,
+            6.873804798126221,
+            6.978826222419738
+        ]
+    },
+    {
+        "experiment_id": "EXP-01",
+        "model": "mobilenet_v3_large",
+        "input_size": 224,
+        "batch_size": 1,
+        "total_parameters": 5483032,
+        "trainable_parameters": 5483032,
+        "state_dict_tensor_size_mb": 21.009536743164062,
+        "median_latency_ms": 8.186040258407592,
+        "mean_latency_ms": 8.366981111526488,
+        "std_latency_ms": 0.6263267853733449,
+        "peak_gpu_memory_mb": 36.67724609375,
+        "repeat_latencies_ms": [
+            8.186040258407592,
+            8.914964456558227,
+            7.726950407028198,
+            7.87529727935791,
+            9.131653156280517
+        ]
+    },
+    {
+        "experiment_id": "EXP-01",
+        "model": "mobilenet_v3_small",
+        "input_size": 224,
+        "batch_size": 1,
+        "total_parameters": 2542856,
+        "trainable_parameters": 2542856,
+        "state_dict_tensor_size_mb": 9.746688842773438,
+        "median_latency_ms": 7.081123843193054,
+        "mean_latency_ms": 7.306352631568909,
+        "std_latency_ms": 0.7872308790034034,
+        "peak_gpu_memory_mb": 22.12255859375,
+        "repeat_latencies_ms": [
+            8.670699510574341,
+            7.199539189338684,
+            7.081123843193054,
+            6.896322546005249,
+            6.684078068733215
+        ]
+    },
+    {
+        "experiment_id": "EXP-01",
+        "model": "resnet18",
+        "input_size": 224,
+        "batch_size": 1,
+        "total_parameters": 11689512,
+        "trainable_parameters": 11689512,
+        "state_dict_tensor_size_mb": 44.62872314453125,
+        "median_latency_ms": 2.1430652749538424,
+        "mean_latency_ms": 2.1529960317611696,
+        "std_latency_ms": 0.1788840834713788,
+        "peak_gpu_memory_mb": 63.84814453125,
+        "repeat_latencies_ms": [
+            1.9493171179294586,
+            2.1778137636184693,
+            2.1430652749538424,
+            2.431752007007599,
+            2.063031995296478
+        ]
+    }
+]
