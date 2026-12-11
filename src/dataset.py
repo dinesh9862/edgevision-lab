@@ -24,37 +24,49 @@ def get_cifar10_dataloaders(
     validation_split=0.10,
     num_workers=0,
     seed=42,
+    input_size=224,
 ):
     """
-    Load CIFAR-10 and create training, validation and test loaders.
+    Load CIFAR-10 and create training, validation
+    and test DataLoaders.
 
     Training:   45,000 images
     Validation:  5,000 images
     Testing:    10,000 images
 
-    Existing local CIFAR-10 files are used. No download is performed.
+    input_size controls the output image dimensions.
     """
 
-    # ImageNet normalization for ImageNet-pretrained models.
+    if input_size <= 0:
+        raise ValueError("input_size must be positive.")
+
+    # ImageNet normalization for pretrained models.
     imagenet_mean = (0.485, 0.456, 0.406)
     imagenet_std = (0.229, 0.224, 0.225)
 
+    # Training transformations.
     train_transform = transforms.Compose([
         transforms.RandomCrop(32, padding=4),
         transforms.RandomHorizontalFlip(),
-        transforms.Resize((224, 224)),
+        transforms.Resize((input_size, input_size)),
         transforms.ToTensor(),
-        transforms.Normalize(imagenet_mean, imagenet_std),
+        transforms.Normalize(
+            imagenet_mean,
+            imagenet_std,
+        ),
     ])
 
+    # Validation and testing transformations.
     evaluation_transform = transforms.Compose([
-        transforms.Resize((224, 224)),
+        transforms.Resize((input_size, input_size)),
         transforms.ToTensor(),
-        transforms.Normalize(imagenet_mean, imagenet_std),
+        transforms.Normalize(
+            imagenet_mean,
+            imagenet_std,
+        ),
     ])
 
-    # Separate dataset objects allow different transforms
-    # for training and validation.
+    # Separate dataset objects allow different transforms.
     train_full = datasets.CIFAR10(
         root=data_dir,
         train=True,
@@ -76,10 +88,12 @@ def get_cifar10_dataloaders(
         transform=evaluation_transform,
     )
 
-    # Reproducible random train/validation split.
+    # Reproducible train/validation split.
     generator = torch.Generator().manual_seed(seed)
+
     indices = torch.randperm(
-        len(train_full), generator=generator
+        len(train_full),
+        generator=generator,
     ).tolist()
 
     validation_size = int(
@@ -89,12 +103,17 @@ def get_cifar10_dataloaders(
     validation_indices = indices[:validation_size]
     training_indices = indices[validation_size:]
 
-    train_dataset = Subset(train_full, training_indices)
-    validation_dataset = Subset(
-        validation_full, validation_indices
+    train_dataset = Subset(
+        train_full,
+        training_indices,
     )
 
-    # Windows-friendly default: num_workers=0.
+    validation_dataset = Subset(
+        validation_full,
+        validation_indices,
+    )
+
+    # Windows-friendly DataLoader configuration.
     loader_options = {
         "batch_size": batch_size,
         "num_workers": num_workers,
@@ -119,4 +138,8 @@ def get_cifar10_dataloaders(
         **loader_options,
     )
 
-    return train_loader, validation_loader, test_loader
+    return (
+        train_loader,
+        validation_loader,
+        test_loader,
+    )

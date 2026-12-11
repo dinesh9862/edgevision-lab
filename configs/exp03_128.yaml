@@ -1,0 +1,37 @@
+
+experiment:
+  id: EXP-03
+  name: Input Resolution Ablation - 128x128
+  description: >
+    Evaluate the effect of 128x128 input resolution
+    on MobileNetV3 architectures using CIFAR-10.
+
+dataset:
+  name: CIFAR-10
+  root: ./data
+  download: false
+  num_classes: 10
+  validation_split: 0.10
+  input_size: 128
+
+training:
+  batch_size: 32
+  epochs: 10
+  learning_rate: 0.0001
+  weight_decay: 0.0001
+  seed: 42
+  num_workers: 0
+
+hardware:
+  device: cuda
+  mixed_precision: true
+
+models:
+  - mobilenet_v3_large
+  - mobilenet_v3_small
+
+results:
+  directory: results/exp03/128x128
+  save_checkpoints: true
+  save_metrics: true
+  save_plots: true

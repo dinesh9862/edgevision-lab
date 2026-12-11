@@ -1,0 +1,22 @@
+[
+    {
+        "experiment_id": "EXP-03",
+        "input_size": 128,
+        "model": "mobilenet_v3_large",
+        "best_epoch": 10,
+        "best_validation_accuracy": 95.44,
+        "test_loss": 0.18892398625612258,
+        "test_accuracy": 94.75,
+        "parameters": 4214842
+    },
+    {
+        "experiment_id": "EXP-03",
+        "input_size": 128,
+        "model": "mobilenet_v3_small",
+        "best_epoch": 10,
+        "best_validation_accuracy": 93.8,
+        "test_loss": 0.21177106374502183,
+        "test_accuracy": 93.39,
+        "parameters": 1528106
+    }
+]

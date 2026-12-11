@@ -1,0 +1,3 @@
+experiment_id,input_size,model,best_epoch,best_validation_accuracy,test_loss,test_accuracy,parameters
+EXP-03,128,mobilenet_v3_large,10,95.44,0.18892398625612258,94.75,4214842
+EXP-03,128,mobilenet_v3_small,10,93.8,0.21177106374502183,93.39,1528106
