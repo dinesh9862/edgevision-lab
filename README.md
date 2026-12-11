@@ -322,7 +322,7 @@ The following experiments are planned to extend the current work towards practic
 |---|---|---|
 | EXP-01 | CNN Architecture Benchmarking | Completed |
 | EXP-02 | CIFAR-10 Classification | Completed |
-| EXP-03 | Input Resolution Ablation | Planned |
+| EXP-03 | Input Resolution Ablation | Completed |
 | EXP-04 | Model Optimization and Quantization | Planned |
 | EXP-05 | Android Model Deployment | Planned |
 | EXP-06 | Real-Device Performance Evaluation | Planned |
