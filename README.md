@@ -124,4 +124,298 @@ For this experiment, images were resized to 224 × 224 to use ImageNet-pretraine
 
 ### Classes
 
-1.
+1. Airplane
+2. Automobile
+3. Bird
+4. Cat
+5. Deer
+6. Dog
+7. Frog
+8. Horse
+9. Ship
+10. Truck
+
+### Architectures Evaluated
+
+- MobileNetV2
+- MobileNetV3-Large
+- MobileNetV3-Small
+- ResNet18
+
+### Experimental Configuration
+
+| Parameter | Value |
+|---|---|
+| Dataset | CIFAR-10 |
+| Input Resolution | 224 × 224 |
+| Training Images | 45,000 |
+| Validation Images | 5,000 |
+| Test Images | 10,000 |
+| Batch Size | 32 |
+| Epochs | 10 |
+| Optimizer | AdamW |
+| Learning Rate | 0.0001 |
+| Weight Decay | 0.0001 |
+| Random Seed | 42 |
+| Validation Split | 10% |
+| Loss Function | Cross Entropy |
+| Mixed Precision | Enabled |
+| Hardware | NVIDIA RTX 4060 Laptop GPU |
+
+### Training Methodology
+
+This experiment uses transfer learning with ImageNet-pretrained torchvision models.
+
+The final classification layers are modified to support the 10 CIFAR-10 classes. All model weights are fine-tuned during training.
+
+Training data augmentation includes:
+
+- Random cropping with padding.
+- Random horizontal flipping.
+- Resizing to 224 × 224.
+- ImageNet normalization.
+
+Validation and test images use deterministic preprocessing without training augmentation.
+
+AdamW is used as the optimizer, with a learning rate of 0.0001 and weight decay of 0.0001.
+
+The best model checkpoint is selected using validation accuracy. The selected checkpoint is subsequently evaluated on the test dataset.
+
+### EXP-02 Final Results
+
+| Model | Best Epoch | Best Validation Accuracy | Test Loss | Test Accuracy | Parameters |
+|---|---:|---:|---:|---:|---:|
+| MobileNetV2 | 10 | 95.54% | 0.190874 | 94.62% | 2,236,682 |
+| MobileNetV3-Large | 10 | 96.32% | 0.160177 | **95.77%** | 4,214,842 |
+| MobileNetV3-Small | 7 | 95.56% | 0.159896 | 94.69% | **1,528,106** |
+| ResNet18 | 7 | 95.58% | 0.188853 | 94.47% | 11,181,642 |
+
+### Results Visualization
+
+The experiment generates training and evaluation visualizations, including:
+
+- Training loss curves.
+- Validation accuracy curves.
+- Model-wise training history.
+- Classification results.
+- Confusion matrices and prediction outputs, where generated.
+
+### Key Observations
+
+**1. MobileNetV3-Large achieved the highest classification accuracy.**
+
+It obtained 95.77% test accuracy and 96.32% validation accuracy.
+
+**2. MobileNetV3-Small achieved the lowest parameter count.**
+
+It contains approximately 1.53 million parameters and achieved 94.69% test accuracy.
+
+**3. ResNet18 contains significantly more parameters.**
+
+Despite having approximately 11.18 million parameters, it achieved 94.47% test accuracy, lower than the three MobileNet architectures in this experiment.
+
+**4. Lightweight architectures demonstrate promising accuracy-efficiency trade-offs.**
+
+MobileNetV3-Small achieved test accuracy close to MobileNetV2 and MobileNetV3-Large with substantially fewer parameters.
+
+### Preliminary Conclusion
+
+Among the evaluated architectures, MobileNetV3-Large achieved the highest classification accuracy, while MobileNetV3-Small provided the most compact architecture by parameter count.
+
+These findings provide a baseline for investigating lightweight deep learning architectures for mobile and edge applications.
+
+**Experiment Status:** Completed.
+
+*Note: The parameter counts in EXP-01 and EXP-02 differ because EXP-01 benchmarks the original pretrained classification models, whereas EXP-02 replaces the original classification heads with 10-class CIFAR-10 heads.*
+
+---
+
+# Repository Structure
+
+```text
+EdgeVision-Lab/
+│
+├── configs/
+│   └── exp02.yaml
+│
+├── data/
+│   └── cifar-10-batches-py/
+│
+├── experiments/
+│   ├── exp01_model_benchmark.py
+│   └── exp02_cifar10_classification.py
+│
+├── results/
+│   ├── exp01/
+│   │
+│   └── exp02/
+│       ├── checkpoints/
+│       ├── metrics/
+│       ├── plots/
+│       └── predictions/
+│
+├── src/
+│   ├── model_registry.py
+│   ├── dataset.py
+│   ├── classification.py
+│   └── training.py
+│
+├── .gitignore
+├── README.md
+└── requirements.txt
+```
+
+*The structure above represents the main project organization. Additional files may be added as experiments evolve. Dataset files, checkpoints, and virtual environments are excluded from Git where appropriate.*
+
+---
+
+# Getting Started
+
+## 1. Clone the Repository
+
+```bash
+git clone https://github.com/dinesh9862/edgevision-lab.git
+cd edgevision-lab
+```
+
+## 2. Create a Virtual Environment
+
+```bash
+python -m venv .venv
+```
+
+Activate it on Windows PowerShell:
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+## 3. Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+For GPU training, install a PyTorch build compatible with your NVIDIA driver and CUDA environment. Refer to the official PyTorch installation instructions.
+
+## 4. Run EXP-02
+
+Ensure that the CIFAR-10 dataset is available in the configured data directory.
+
+```bash
+python -m experiments.exp02_cifar10_classification
+```
+
+Experiment settings can be modified through:
+
+```text
+configs/exp02.yaml
+```
+
+---
+
+# Research Roadmap
+
+The following experiments are planned to extend the current work towards practical Edge AI deployment.
+
+| Experiment | Research Focus | Status |
+|---|---|---|
+| EXP-01 | CNN Architecture Benchmarking | Completed |
+| EXP-02 | CIFAR-10 Classification | Completed |
+| EXP-03 | Input Resolution Ablation | Planned |
+| EXP-04 | Model Optimization and Quantization | Planned |
+| EXP-05 | Android Model Deployment | Planned |
+| EXP-06 | Real-Device Performance Evaluation | Planned |
+
+## EXP-03: Input Resolution Ablation
+
+Investigate the effect of different input resolutions on classification accuracy and computational requirements.
+
+Proposed input resolutions:
+
+- 128 × 128
+- 160 × 160
+- 224 × 224
+
+Selected architectures:
+
+- MobileNetV3-Large
+- MobileNetV3-Small
+
+Research objective:
+
+Understand the relationship between input resolution, classification accuracy, computational workload, and inference efficiency.
+
+## EXP-04: Model Optimization
+
+Investigate optimization techniques for resource-constrained devices.
+
+Proposed techniques:
+
+- FP32, FP16 and INT8 quantization.
+- Structured and unstructured pruning.
+- Knowledge distillation.
+- Model size and latency optimization.
+
+## EXP-05: Android Deployment
+
+Deploy selected trained models in an Android application.
+
+Potential technologies:
+
+- Kotlin
+- LiteRT / TensorFlow Lite
+- ONNX Runtime Mobile
+- PyTorch ExecuTorch
+
+## EXP-06: Real-Device Evaluation
+
+Evaluate the performance of optimized models on physical mobile and edge devices.
+
+Metrics:
+
+- Classification accuracy.
+- Inference latency.
+- Peak memory consumption.
+- Model storage size.
+- Energy consumption.
+- Thermal behaviour.
+
+---
+
+# Research Direction
+
+The long-term research direction is focused on:
+
+**Efficient Deep Learning Models and Practical Edge AI Deployment for Resource-Constrained Mobile Devices.**
+
+The project aims to explore how lightweight neural architectures, model compression, and deployment optimization can enable efficient offline inference on mobile and edge platforms.
+
+---
+
+# References
+
+1. Sandler, M. et al. (2018). *MobileNetV2: Inverted Residuals and Linear Bottlenecks*. CVPR.
+2. Howard, A. et al. (2019). *Searching for MobileNetV3*. ICCV.
+3. He, K. et al. (2016). *Deep Residual Learning for Image Recognition*. CVPR.
+4. Krizhevsky, A. (2009). *Learning Multiple Layers of Features from Tiny Images*. Technical Report.
+
+---
+
+## Author
+
+**Dinesh N**
+
+Research Interests:
+
+- Edge AI and Edge Computing
+- Efficient Deep Learning
+- Lightweight Neural Network Architectures
+- Mobile Computer Vision
+- On-Device Machine Learning
+
+GitHub: https://github.com/dinesh9862
+
+---
+
+*This repository is an ongoing experimental research project. Results and implementations will be updated as new experiments are completed.*
