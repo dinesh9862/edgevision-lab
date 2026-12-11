@@ -1,0 +1,5 @@
+experiment_id,model,best_epoch,best_validation_accuracy,test_loss,test_accuracy,parameters
+EXP-02,mobilenet_v2,10,95.54,0.1908744593501091,94.62,2236682
+EXP-02,mobilenet_v3_large,10,96.32,0.1601769481897354,95.77,4214842
+EXP-02,mobilenet_v3_small,7,95.56,0.15989608293771743,94.69,1528106
+EXP-02,resnet18,7,95.58,0.18885342568159103,94.47,11181642

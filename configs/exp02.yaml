@@ -27,7 +27,7 @@ hardware:
   mixed_precision: true
 
 models:
-  - mobilenet_v2
+  - resnet18
 
 results:
   directory: results/exp02

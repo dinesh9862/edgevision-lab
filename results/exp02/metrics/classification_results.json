@@ -1,0 +1,38 @@
+[
+    {
+        "experiment_id": "EXP-02",
+        "model": "mobilenet_v2",
+        "best_epoch": 10,
+        "best_validation_accuracy": 95.54,
+        "test_loss": 0.1908744593501091,
+        "test_accuracy": 94.62,
+        "parameters": 2236682
+    },
+    {
+        "experiment_id": "EXP-02",
+        "model": "mobilenet_v3_large",
+        "best_epoch": 10,
+        "best_validation_accuracy": 96.32,
+        "test_loss": 0.1601769481897354,
+        "test_accuracy": 95.77,
+        "parameters": 4214842
+    },
+    {
+        "experiment_id": "EXP-02",
+        "model": "mobilenet_v3_small",
+        "best_epoch": 7,
+        "best_validation_accuracy": 95.56,
+        "test_loss": 0.15989608293771743,
+        "test_accuracy": 94.69,
+        "parameters": 1528106
+    },
+    {
+        "experiment_id": "EXP-02",
+        "model": "resnet18",
+        "best_epoch": 7,
+        "best_validation_accuracy": 95.58,
+        "test_loss": 0.18885342568159103,
+        "test_accuracy": 94.47,
+        "parameters": 11181642
+    }
+]
