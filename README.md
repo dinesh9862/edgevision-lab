@@ -327,26 +327,78 @@ The following experiments are planned to extend the current work towards practic
 | EXP-05 | Android Model Deployment | Planned |
 | EXP-06 | Real-Device Performance Evaluation | Planned |
 
-## EXP-03: Input Resolution Ablation
 
-Investigate the effect of different input resolutions on classification accuracy and computational requirements.
+## EXP-03 — Input Resolution Ablation
 
-Proposed input resolutions:
+### Objective
 
-- 128 × 128
-- 160 × 160
-- 224 × 224
+Investigate how input resolution affects classification accuracy and training cost for MobileNetV3-Large and MobileNetV3-Small on CIFAR-10.
 
-Selected architectures:
+The experiment compares 128×128 and 160×160 input resolutions against the 224×224 baseline established in EXP-02.
 
-- MobileNetV3-Large
-- MobileNetV3-Small
+### Experimental Results
 
-Research objective:
+| Model | Resolution | Best Epoch | Validation Accuracy | Test Accuracy |
+|---|---:|---:|---:|---:|
+| MobileNetV3-Large | 224×224 | 10 | 96.32% | 95.77% |
+| MobileNetV3-Large | 160×160 | 8 | 96.14% | 95.26% |
+| MobileNetV3-Large | 128×128 | 10 | 95.44% | 94.75% |
+| MobileNetV3-Small | 224×224 | 7 | 95.56% | 94.69% |
+| MobileNetV3-Small | 160×160 | 9 | 95.00% | 94.02% |
+| MobileNetV3-Small | 128×128 | 10 | 93.80% | 93.39% |
 
-Understand the relationship between input resolution, classification accuracy, computational workload, and inference efficiency.
+### Average Epoch Time
 
-## EXP-04: Model Optimization
+Average calculated over epochs 2–10 to reduce first-epoch initialization and warm-up effects.
+
+| Model | Resolution | Average Epoch Time |
+|---|---:|---:|
+| MobileNetV3-Large | 128×128 | 67.13 seconds |
+| MobileNetV3-Large | 160×160 | 69.92 seconds |
+| MobileNetV3-Small | 128×128 | 56.06 seconds |
+| MobileNetV3-Small | 160×160 | 62.97 seconds |
+
+*Note: Epoch time includes training and validation. It is not equivalent to inference latency.*
+
+### Key Observations
+
+1. Both architectures achieved their highest test accuracy at 224×224.
+2. MobileNetV3-Large at 160×160 achieved 95.26% test accuracy, a decrease of only 0.51 percentage points compared with its 224×224 baseline.
+3. MobileNetV3-Small at 128×128 achieved the lowest measured average epoch time and has the smallest parameter count among the tested configurations.
+4. Changing input resolution does not change the number of model parameters.
+5. MobileNetV3-Large at 160×160 showed a slight divergence between training and validation performance after epoch 8.
+6. Training time alone cannot establish edge inference efficiency.
+
+### Discussion
+
+Reducing input resolution can provide a useful trade-off between classification accuracy and computational requirements.
+
+MobileNetV3-Large at 160×160 is a promising configuration, retaining 95.26% test accuracy while reducing the input pixel count by approximately 49% compared with 224×224.
+
+MobileNetV3-Small at 128×128 provides a more compact alternative, with 93.39% test accuracy and the lowest measured average epoch time.
+
+These results are preliminary because the experiments use a single random seed and were conducted on an NVIDIA RTX 4060 Laptop GPU. They do not establish performance on actual mobile or edge hardware.
+
+### Limitations
+
+- Results are based on a single random seed.
+- CIFAR-10 images have an original resolution of 32×32 pixels; upscaling does not add new image information.
+- Epoch time is not inference latency.
+- No FLOPs, MACs, or peak inference memory comparisons were performed.
+- Android and other edge-device deployment evaluations remain future work.
+
+## EXP-04 — Computational Complexity and Inference Efficiency Benchmarking
+
+The next experiment will investigate:
+- FLOPs and MACs.
+- Batch-one CPU and GPU inference latency.
+- Peak inference memory consumption.
+- Model file size.
+- Throughput.
+
+Subsequent experiments will investigate model export and deployment on actual edge hardware.
+
+## EXP-05: Model Optimization
 
 Investigate optimization techniques for resource-constrained devices.
 
@@ -357,7 +409,7 @@ Proposed techniques:
 - Knowledge distillation.
 - Model size and latency optimization.
 
-## EXP-05: Android Deployment
+## EXP-06: Android Deployment
 
 Deploy selected trained models in an Android application.
 
@@ -368,7 +420,7 @@ Potential technologies:
 - ONNX Runtime Mobile
 - PyTorch ExecuTorch
 
-## EXP-06: Real-Device Evaluation
+## EXP-07: Real-Device Evaluation
 
 Evaluate the performance of optimized models on physical mobile and edge devices.
 
