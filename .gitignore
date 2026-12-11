@@ -38,6 +38,7 @@ datasets/
 # Experiment-generated files
 results/**/checkpoints/
 results/**/temporary/
+*.tmp
 
 # Secrets
 .env

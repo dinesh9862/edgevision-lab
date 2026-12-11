@@ -1,116 +1,127 @@
-
 # EdgeVision-Lab
 
-**Efficient Deep Learning for Edge and Mobile Vision**
+**An Experimental Research Project on Efficient Deep Learning Models for Edge and Mobile Vision Applications**
 
-## Overview
+EdgeVision-Lab is a hands-on research project focused on understanding, benchmarking, training, and optimizing deep learning models for resource-constrained devices, particularly smartphones and edge computing platforms.
 
-EdgeVision-Lab is a research-oriented repository
-for reproducing, benchmarking and analysing
-efficient CNN architectures for resource-constrained
-devices.
+The project investigates lightweight Convolutional Neural Networks (CNNs), model efficiency, image classification performance, and deployment-oriented optimization techniques.
 
-The initial study focuses on the research paper:
+The long-term objective is to study the trade-offs between model accuracy, computational complexity, inference latency, memory consumption, and energy efficiency for practical Edge AI applications.
 
-Searching for MobileNetV3 (ICCV 2019)
+---
 
 ## Research Objectives
 
-1. Understand efficient CNN architectures.
-2. Reproduce MobileNetV3 architecture.
-3. Compare MobileNetV2 and MobileNetV3.
-4. Measure model parameters and inference latency.
-5. Investigate model optimisation for Edge AI.
+- Understand and implement modern deep learning architectures.
+- Benchmark lightweight CNN architectures using consistent experimental settings.
+- Evaluate image classification performance on standard datasets.
+- Investigate the impact of input image resolution on model accuracy and computational requirements.
+- Explore model optimization techniques such as quantization, pruning, and knowledge distillation.
+- Deploy optimized deep learning models on Android and edge devices.
+- Evaluate real-world inference performance, memory requirements, and energy consumption.
 
-## Hardware
+---
 
-- GPU: NVIDIA GeForce RTX 4060 Laptop GPU
-- VRAM: 8 GB
-- RAM: 16 GB
-- OS: Ubuntu Linux
+## Technology Stack
 
-## Software
+| Category | Technologies |
+|---|---|
+| Programming Language | Python |
+| Deep Learning Framework | PyTorch |
+| Computer Vision | Torchvision |
+| Data Processing | NumPy, Pandas |
+| Visualization | Matplotlib |
+| Configuration | YAML |
+| Development Environment | VS Code |
+| Experimentation | Local GPU, Google Colab |
+| Version Control | Git and GitHub |
+| Target Deployment | Android and Edge Devices |
 
-- Python
-- PyTorch
-- Torchvision
-- CUDA
-- VS Code
+---
 
-## Repository Structure
+## Hardware Environment
 
-- configs: experiment configurations
-- docs: paper notes and research documentation
-- src: reusable implementation
-- experiments: experiment execution scripts
-- results: experimental outputs
-- notebooks: analysis and visualisation
+Experiments are initially conducted on a local Windows development machine.
 
-## Experiment 01
+| Component | Specification |
+|---|---|
+| Operating System | Windows 11 |
+| GPU | NVIDIA GeForce RTX 4060 Laptop GPU |
+| GPU Memory | 8 GB |
+| Python | 3.11.9 |
+| PyTorch | 2.5.1+cu121 |
+| CUDA Runtime | 12.1 |
+| Mixed Precision | Enabled during EXP-02 |
 
-### Architecture Benchmark
+*Note: Results obtained on this hardware should not be interpreted as mobile-device performance.*
 
-Objective:
+---
 
-Inspect and compare the following pretrained models:
+# Experiments
+
+## EXP-01: CNN Architecture Benchmarking
+
+**Objective:** Benchmark different CNN architectures and understand their model complexity, storage requirements, inference latency, and GPU memory consumption.
+
+### Architectures Evaluated
 
 - MobileNetV2
 - MobileNetV3-Large
 - MobileNetV3-Small
 - ResNet18
 
-### Metrics
+### Experimental Configuration
 
-- Total parameters
-- Trainable parameters
-- State dictionary tensor size
-- GPU inference latency
-- Peak GPU memory
-
-### Execution
-
-Activate the virtual environment:
-
-```bash
-source .venv/bin/activate
-```
-
-Run:
-
-```bash
-python experiments/exp01_architecture_benchmark.py
-```
+| Parameter | Value |
+|---|---|
+| Input Resolution | 224 × 224 |
+| Batch Size | 1 |
+| Device | NVIDIA RTX 4060 Laptop GPU |
+| Evaluation | Inference benchmarking |
+| Input | Random input tensors |
+| Model Weights | Pretrained torchvision weights |
 
 ### Results
 
-Results will be saved in:
+| Model | Parameters | State Dict Size | Median Latency | Peak GPU Memory |
+|---|---:|---:|---:|---:|
+| MobileNetV2 | 3,504,872 | 13.50 MB | 6.96 ms | 32.23 MB |
+| MobileNetV3-Large | 5,483,032 | 21.01 MB | 8.19 ms | 36.68 MB |
+| MobileNetV3-Small | 2,542,856 | 9.75 MB | 7.08 ms | 22.12 MB |
+| ResNet18 | 11,689,512 | 44.63 MB | 2.14 ms | 63.85 MB |
 
-results/exp01/metrics/
+### Observations
 
-Architecture information will be saved in:
+- MobileNetV3-Small has the lowest parameter count and model storage size among the evaluated architectures.
+- ResNet18 achieved the lowest measured inference latency on the RTX 4060 GPU.
+- MobileNetV3-Small demonstrated lower peak GPU memory allocation than the other models.
+- Parameter count alone does not determine inference speed. Hardware characteristics and operator implementations also influence performance.
 
-results/exp01/architecture/
+**Experiment Status:** Completed.
 
-Hardware and software information will be saved in:
+*Limitation: EXP-01 uses random inputs and measures model inference performance. It does not evaluate classification accuracy or reproduce the original papers' complete experimental procedures.*
 
-results/exp01/environment/
+---
 
-### Research Paper
+## EXP-02: CIFAR-10 Image Classification and Accuracy Evaluation
 
-Howard et al. (2019).
+**Objective:** Evaluate the classification performance of different CNN architectures using transfer learning on the CIFAR-10 dataset.
 
-Searching for MobileNetV3.
+### Dataset
 
-IEEE/CVF International Conference on
-Computer Vision (ICCV).
+CIFAR-10 contains 60,000 colour images belonging to 10 different classes.
 
-https://arxiv.org/abs/1905.02244
+| Dataset Split | Number of Images |
+|---|---:|
+| Training | 45,000 |
+| Validation | 5,000 |
+| Testing | 10,000 |
+| Total | 60,000 |
 
-## Research Status
+The original CIFAR-10 images have a resolution of 32 × 32 pixels.
 
-- [x] Repository structure
-- [ ] Experiment 01 architecture benchmark
-- [ ] Experiment 02 baseline comparison
-- [ ] Experiment 03 CIFAR-10
-- [ ] Experiment 04 ablation study
-- [ ] Experiment 05 mobile deployment
+For this experiment, images were resized to 224 × 224 to use ImageNet-pretrained torchvision architectures.
+
+### Classes
+
+1.
