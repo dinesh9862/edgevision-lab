@@ -1,0 +1,18 @@
+{
+    "experiment_id": "EXP-04",
+    "timestamp": "2026-12-12 06:36:05",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "processor": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
+    "python_version": "3.11.9",
+    "pytorch_version": "2.5.1+cu121",
+    "torchvision_version": "0.20.1+cu121",
+    "cuda_available": true,
+    "cuda_version": "12.1",
+    "cpu_threads": 4,
+    "benchmark_batch_size": 1,
+    "warmup_iterations": 50,
+    "measured_iterations": 200,
+    "precision": "FP32",
+    "gpu_name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "gpu_total_memory_gb": 7.996
+}

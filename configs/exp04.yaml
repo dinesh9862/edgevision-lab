@@ -1,0 +1,58 @@
+
+experiment:
+  id: EXP-04
+  name: Computational Complexity and Inference Efficiency Benchmarking
+  description: >
+    Benchmark MobileNetV3-Large and MobileNetV3-Small
+    across three input resolutions.
+
+benchmark:
+  batch_size: 1
+  warmup_iterations: 50
+  measured_iterations: 200
+  cpu_threads: 4
+  random_seed: 42
+  use_amp: false
+
+models:
+  - name: mobilenet_v3_large
+    input_size: 224
+    checkpoint: results/exp02/checkpoints/mobilenet_v3_large_best.pth
+    source_experiment: EXP-02
+    test_accuracy: 95.77
+
+  - name: mobilenet_v3_large
+    input_size: 160
+    checkpoint: results/exp03/160x160/checkpoints/mobilenet_v3_large_best.pth
+    source_experiment: EXP-03
+    test_accuracy: 95.26
+
+  - name: mobilenet_v3_large
+    input_size: 128
+    checkpoint: results/exp03/128x128/checkpoints/mobilenet_v3_large_best.pth
+    source_experiment: EXP-03
+    test_accuracy: 94.75
+
+  - name: mobilenet_v3_small
+    input_size: 224
+    checkpoint: results/exp02/checkpoints/mobilenet_v3_small_best.pth
+    source_experiment: EXP-02
+    test_accuracy: 94.69
+
+  - name: mobilenet_v3_small
+    input_size: 160
+    checkpoint: results/exp03/160x160/checkpoints/mobilenet_v3_small_best.pth
+    source_experiment: EXP-03
+    test_accuracy: 94.02
+
+  - name: mobilenet_v3_small
+    input_size: 128
+    checkpoint: results/exp03/128x128/checkpoints/mobilenet_v3_small_best.pth
+    source_experiment: EXP-03
+    test_accuracy: 93.39
+
+results:
+  directory: results/exp04
+  metrics_directory: results/exp04/metrics
+  plots_directory: results/exp04/plots
+  logs_directory: results/exp04/logs
