@@ -1,0 +1,41 @@
+
+experiment:
+  id: EXP-05
+  name: Post-Training INT8 Quantization
+  description: >
+    Evaluate dynamic and static INT8 post-training quantization
+    on MobileNetV3 models trained on CIFAR-10.
+
+dataset:
+  name: CIFAR-10
+  root: ./data
+  download: false
+  num_classes: 10
+  validation_split: 0.10
+  seed: 42
+
+quantization:
+  backend: x86
+  calibration_samples: 1024
+  calibration_batch_size: 32
+
+benchmark:
+  cpu_threads: 4
+  batch_size: 1
+  warmup_iterations: 50
+  measured_iterations: 200
+
+models:
+  - name: mobilenet_v3_large
+    input_size: 160
+    checkpoint: results/exp03/160x160/checkpoints/mobilenet_v3_large_best.pth
+
+  - name: mobilenet_v3_small
+    input_size: 128
+    checkpoint: results/exp03/128x128/checkpoints/mobilenet_v3_small_best.pth
+
+results:
+  directory: results/exp05
+  save_models: true
+  save_metrics: true
+  save_logs: true
